@@ -6,7 +6,7 @@ ARG GCC_VERSION=16.1.0-1
 ARG BINUTILS_VERSION=2.46.0-1
 ARG LIBOUNCE_VERSION=20261127-1
 ARG LIBKAIHEN_VERSION=20261201.1-1
-ARG OUNCE_DEVKIT_COMMIT=707bcc9f2ce4042bd34eff03b6d3f7eb2670aa2b
+ARG OUNCE_FINGERPRINT=DFEAE7FA965D1E6C0D41D4D75DB9FDBFA4A4DE29
 
 # the base image has gcc 15, libounce is built with gcc 16
 RUN packages=https://pkg.devkitpro.org/packages && arch=$(uname -m) && \
@@ -15,11 +15,12 @@ RUN packages=https://pkg.devkitpro.org/packages && arch=$(uname -m) && \
         ${packages}/linux/${arch}/devkita64-gcc-${GCC_VERSION}-${arch}.pkg.tar.zst \
         ${packages}/devkitA64-${DEVKITA64_VERSION}-any.pkg.tar.zst
 
-# install.sh adds the signing key, but it always takes the newest packages
+# ounce-devkit's install.sh also gets devkitPro's package lists, which their server often refuses on GitHub
 RUN packages=https://pkg.ouncebrew.org && \
-    curl -fsSLo /tmp/install.sh https://raw.githubusercontent.com/ouncebrew/ounce-devkit/${OUNCE_DEVKIT_COMMIT}/install.sh && \
-    sh /tmp/install.sh && \
-    rm /tmp/install.sh && \
+    curl -fsSLo /tmp/ounce.gpg ${packages}/ounce.gpg && \
+    dkp-pacman-key --add /tmp/ounce.gpg && \
+    dkp-pacman-key --lsign-key ${OUNCE_FINGERPRINT} && \
+    rm /tmp/ounce.gpg && \
     dkp-pacman -U --noconfirm \
         ${packages}/libounce-${LIBOUNCE_VERSION}-any.pkg.tar.zst \
         ${packages}/libkaihen-${LIBKAIHEN_VERSION}-any.pkg.tar.zst
