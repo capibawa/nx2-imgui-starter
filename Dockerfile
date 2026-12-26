@@ -53,7 +53,7 @@ ARG IMGUI_VERSION=v1.93.1
 RUN git clone --depth 1 -b ${IMGUI_VERSION} https://github.com/ocornut/imgui /opt/imgui
 ENV IMGUI_DIR=/opt/imgui
 
-ARG NX2_IMGUI_VERSION=v0.9.0
+ARG NX2_IMGUI_VERSION=v0.9.1
 RUN git clone --depth 1 -b ${NX2_IMGUI_VERSION} https://github.com/capibawa/nx2-imgui /opt/nx2-imgui
 ENV NX2_IMGUI_DIR=/opt/nx2-imgui
 
