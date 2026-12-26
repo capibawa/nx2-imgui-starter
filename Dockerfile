@@ -8,7 +8,7 @@ ARG LIBOUNCE_VERSION=20261127-1
 ARG LIBKAIHEN_VERSION=20261201.1-1
 ARG OUNCE_DEVKIT_COMMIT=707bcc9f2ce4042bd34eff03b6d3f7eb2670aa2b
 ARG IMGUI_VERSION=v1.93.1
-ARG NX2_IMGUI_VERSION=v0.7.0
+ARG NX2_IMGUI_VERSION=v0.9.0
 
 # the base image has gcc 15, libounce is built with gcc 16
 RUN packages=https://pkg.devkitpro.org/packages && arch=$(uname -m) && \

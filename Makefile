@@ -44,7 +44,8 @@ build/%.nso: build/%.elf
 build/plugin.elf: $(patsubst %.cpp,build/plugin/%.o,$(call sources,plugin))
 	$(CXX) -specs=$(LIBNX)/switch.specs $(CXXFLAGS) -fPIE $(LDFLAGS) $^ -lkaihen_plugin -lounce_core -o $@
 
-build/plugin/%.o: %.cpp Makefile
+# the dockerfile has the versions of the toolchain and nx2-imgui
+build/plugin/%.o: %.cpp Makefile Dockerfile
 	@mkdir -p $(@D)
 	$(CXX) $(CPPFLAGS) -DIMGUI_USER_CONFIG='"nx2-imgui/imgui_config.h"' $(CXXFLAGS) -fPIE -c $< -o $@
 
@@ -58,7 +59,7 @@ MOD_LINK    := -nostdlib -shared -Wl,-T,$(STARTUP)/module.ld -Wl,-Bsymbolic -Wl,
 build/mod.elf: $(patsubst %.cpp,build/mod/%.o,$(call sources,mod) src/startup/runtime.cpp backends/imgui_impl_nvn.cpp) $(STARTUP)/start.s
 	$(CXX) $(CXXFLAGS) $(MOD_FLAGS) $(MOD_LINK) $(LDFLAGS) $^ -lounce_core -lc -lm -lgcc -o $@
 
-build/mod/%.o: %.cpp Makefile
+build/mod/%.o: %.cpp Makefile Dockerfile
 	@mkdir -p $(@D)
 	$(CXX) $(CPPFLAGS) -DIMGUI_USER_CONFIG='"nx2-imgui/mod_config.h"' $(CXXFLAGS) $(MOD_FLAGS) -c $< -o $@
 

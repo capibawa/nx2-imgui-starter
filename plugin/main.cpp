@@ -20,10 +20,7 @@ static void DrawMenu()
 static void DrawHud()
 {
     const OverlayStatus& status = Overlay_GetStatus();
-    ImGui::SetNextWindowPos(ImVec2(16, 16));
-    ImGui::SetNextWindowBgAlpha(0.6f);
-    ImGui::Begin("My HUD", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoFocusOnAppearing |
-                                    ImGuiWindowFlags_AlwaysAutoResize);
+    BeginHud("My HUD", 0, 0);
     ImGui::Text("%s, %dx%d", status.Handheld ? "Handheld" : "Docked", status.Width, status.Height);
     ImGui::End();
 }

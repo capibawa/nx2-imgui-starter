@@ -21,4 +21,4 @@ static void DrawMenu()
 }
 
 // runs before the game starts
-int main() { return Overlay_Run({ .DrawMenu = DrawMenu }); }
+int main() { return Overlay_Run({ .Name = "my-mod", .DrawMenu = DrawMenu }); }
