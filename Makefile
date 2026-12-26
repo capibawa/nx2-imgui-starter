@@ -26,31 +26,33 @@ CPPFLAGS    += -MMD -MP -I$(NX2_IMGUI_DIR)/include -I$(IMGUI_DIR) -I$(LIBNX)/inc
 CXXFLAGS    := -std=gnu++20 -g -O2 -Wall -ffunction-sections -fdata-sections -fno-rtti -fno-exceptions $(SWITCH2_CPU) -mtp=soft
 LDFLAGS     := -Wl,--gc-sections -L$(PORTLIBS_SWITCH2)/lib -L$(LIBNX)/lib
 
-.PHONY: all app plugin mod clean
+.PHONY: all app plugin mod dist clean
 
 all: $(wildcard app plugin mod)
 	cp $(NX2_IMGUI_DIR)/licenses.txt dist
 
-app: build/app.nro
-	rm -rf dist/switch
+app: build/app.nro dist
 	mkdir -p dist/switch
 	cp $< "dist/switch/$(APP).nro"
 
-plugin: build/plugin.nso
-	rm -rf dist/kaihen
+plugin: build/plugin.nso dist
 	mkdir -p dist/kaihen/plugins
 	cp $< "dist/kaihen/plugins/$(PLUGIN).nso"
 
-mod: build/mod.nso
-	rm -rf dist/mods
+mod: build/mod.nso dist
 	mkdir -p "dist/mods/$(MOD)/exefs"
 	cp $< "dist/mods/$(MOD)/exefs/subsdk9"
 	cp mod/mod.ini "dist/mods/$(MOD)"
 
+# empty each time, or files with an old name would stay
+dist:
+	rm -rf dist
+	mkdir dist
+
 build/%.nso: build/%.elf
 	elf2nso $< $@
 
-# ---- the app. it can have an icon.jpg with 256x256 pixels, and a romfs folder, whose files are at romfs:/
+# ---- the app
 
 APP_ICON    := $(firstword $(wildcard app/icon.jpg) $(LIBNX)/default_icon.jpg)
 

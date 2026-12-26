@@ -39,7 +39,7 @@ To update nx2-imgui, change `NX2_IMGUI_VERSION` in the [Dockerfile](Dockerfile) 
 
 ## Installing
 
-The plugin and the mod need kaiHEN from December 19, 2026 or later. If one of them doesn't work, look at the logs in `/logs` on the SD card.
+The plugin and the mod need kaiHEN from December 19, 2026 or later. Its last release is older, so [build it from source](https://github.com/ouncebrew/kaihen). If one of them doesn't work, look at the logs in `/logs` on the SD card.
 
 ### App
 
@@ -54,14 +54,14 @@ Copy `dist/switch` to the SD card, and start the app from hbmenu.
 ### Game mod
 
 1. Copy the folder in `dist/mods` into `/kaihen/contents/<title id>/mods/`.
-2. Turn it on in nx2-imgui's [mods plugin](https://github.com/capibawa/nx2-imgui/blob/main/plugins/mods/README.md) and restart the game. Without that plugin, copy its `subsdk9` into `/kaihen/contents/<title id>/exefs/` instead.
+2. Turn it on in nx2-imgui's [mods plugin](https://github.com/capibawa/nx2-imgui/blob/main/plugins/mods/README.md) and restart the game. Without that plugin, copy the mod's `subsdk9` into `/kaihen/contents/<title id>/exefs/` instead.
 3. Press both sticks to open the menu.
 
 ## Learning more
 
 - [ImGui in an app](https://github.com/capibawa/nx2-imgui/blob/main/docs/apps.md), [in a plugin](https://github.com/capibawa/nx2-imgui/blob/main/docs/plugins.md) and [inside of a game](https://github.com/capibawa/nx2-imgui/blob/main/docs/game-mods.md) have the functions and the limits.
 - [The examples](https://github.com/capibawa/nx2-imgui/blob/main/examples/README.md) show more of what you can do, with clips.
-- The app's setup and frame loop are in nx2-imgui's [`app.h`](https://github.com/capibawa/nx2-imgui/blob/main/examples/app/common/app.h). To change them, copy that file into `app/`.
+- The app's setup and the code that shows each frame are in nx2-imgui's [`app.h`](https://github.com/capibawa/nx2-imgui/blob/main/examples/app/common/app.h). To change it, copy that file into `app/`.
 - [`theme.h`](https://github.com/capibawa/nx2-imgui/blob/main/include/nx2-imgui/theme.h) has the colors and widgets of nx2-imgui's own plugins. Leave it out for Dear ImGui's look.
 
 ## License

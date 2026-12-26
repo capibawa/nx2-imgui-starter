@@ -1,4 +1,4 @@
-// an app for hbmenu, drawn on the GPU with drako3d. app.h has the setup and the frame loop
+// an app for hbmenu, drawn on the GPU with drako3d. app.h does the setup, and shows each frame
 
 #include "app.h"
 #include "nx2-imgui/theme.h"
@@ -7,7 +7,7 @@ static void DrawWindow()
 {
     static char name[32] = "Switch 2";
     PushTheme();
-    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), 0, ImVec2(0.5f, 0.5f));
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
     BeginWindow("My App");
     ImGui::Text("Hello, %s", name);
     ImGui::Spacing();
