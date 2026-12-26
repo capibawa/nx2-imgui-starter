@@ -9,9 +9,10 @@ static void DrawMenu()
 {
     static int presses;
     PushTheme();
-    ImGui::SetNextWindowPos(ImVec2(40, 100), ImGuiCond_Once);
+    ImGui::SetNextWindowPos(ImVec2(40, 40), ImGuiCond_Once);
     BeginWindow("My Mod");
-    ImGui::Text("Hello from inside of the game");
+    ImGui::Text("Hello from a mod");
+    ImGui::Spacing();
     if (ImGui::Button("Press me"))
         presses++;
     ImGui::SameLine();

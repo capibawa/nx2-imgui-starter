@@ -10,6 +10,7 @@ static void DrawMenu()
     ImGui::SetNextWindowPos(ImVec2(40, 100), ImGuiCond_Once);
     BeginWindow("My Plugin");
     ImGui::Text("Hello from a plugin");
+    ImGui::Spacing();
     bool is_shown = Overlay_IsHudShown();
     if (ThemeCheckbox("Show the HUD", &is_shown))
         Overlay_SetHudShown(is_shown);
