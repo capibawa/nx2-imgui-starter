@@ -17,7 +17,8 @@ An app, a [kaiHEN](https://github.com/ouncebrew/kaihen) plugin and a game mod fo
 | The app's file | `APP` in the [Makefile](Makefile) |
 | The app's title, author and version in hbmenu | `APP_TITLE`, `APP_AUTHOR` and `APP_VERSION` in the Makefile |
 | The plugin's file | `PLUGIN` in the Makefile |
-| The plugin's entry in the menu, its log and its settings | `.Name` in [plugin/main.cpp](plugin/main.cpp) |
+| The plugin's entry in the menu | `.Title` in [plugin/main.cpp](plugin/main.cpp) |
+| The plugin's log and its settings | `.Name` in plugin/main.cpp |
 | The mod's folder | `MOD` in the Makefile |
 | The mod's log and its settings | `.Name` in [mod/main.cpp](mod/main.cpp) |
 | The mod's version, author and summary | [mod/mod.ini](mod/mod.ini) |

@@ -26,4 +26,4 @@ static void DrawHud()
     ImGui::End();
 }
 
-int main() { return Overlay_Run({ .Name = "my-plugin", .DrawMenu = DrawMenu, .DrawHud = DrawHud }); }
+int main() { return Overlay_Run({ .Name = "my-plugin", .OnDrawMenu = DrawMenu, .OnDrawHud = DrawHud, .Title = "My Plugin" }); }
