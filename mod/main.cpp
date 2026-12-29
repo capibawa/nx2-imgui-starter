@@ -8,17 +8,17 @@
 static void DrawMenu()
 {
     static int presses;
-    PushTheme();
     ImGui::SetNextWindowPos(ImVec2(40, 40), ImGuiCond_Once);
-    BeginWindow("My Mod");
-    ImGui::Text("Hello from a mod");
-    ImGui::Spacing();
-    if (ImGui::Button("Press me"))
-        presses++;
-    ImGui::SameLine();
-    ImGui::Text("Pressed: %d", presses);
-    ImGui::End();
-    PopTheme();
+    if (Theme::BeginWindow("My Mod"))
+    {
+        Theme::AlignFirstText();
+        ImGui::Text("Hello from a mod");
+        if (Theme::Button("Press me"))
+            presses++;
+        ImGui::SameLine();
+        ImGui::Text("Pressed: %d", presses);
+    }
+    Theme::EndWindow();
 }
 
 // runs before the game starts

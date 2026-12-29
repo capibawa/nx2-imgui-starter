@@ -6,19 +6,15 @@
 static void DrawWindow()
 {
     static char name[32] = "Switch 2";
-    PushTheme();
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
-    BeginWindow("My App");
-    ImGui::Text("Hello, %s", name);
-    ImGui::Spacing();
-    ImGui::SetNextItemWidth(260);
-    ImGui::InputText("Name", name, sizeof(name));
-    ImGui::Spacing();
-    ButtonIcon(0xE0EF, "+");
-    ImGui::SameLine(0, 6);
-    ImGui::TextDisabled("Close");
-    ImGui::End();
-    PopTheme();
+    if (Theme::BeginWindow("My App"))
+    {
+        Theme::AlignFirstText();
+        ImGui::Text("Hello, %s", name);
+        Theme::Settings(400).Field("Name", 220, [](const char* id) { return ImGui::InputText(id, name, sizeof(name)); });
+        Theme::KeyHint({ ImGuiKey_GamepadStart }, "Close");
+    }
+    Theme::EndWindow();
 }
 
 int main()
