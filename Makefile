@@ -31,9 +31,10 @@ LDFLAGS     := -Wl,--gc-sections -L$(PORTLIBS_SWITCH2)/lib -L$(LIBNX)/lib
 all: $(wildcard app plugin mod)
 	cp $(NX2_IMGUI_DIR)/licenses.txt dist
 
-app: build/app.nro dist
+# always packed again, as a new icon or file in romfs can have an old date
+app: build/app.elf build/app.nacp dist
 	mkdir -p dist/switch
-	cp $< "dist/switch/$(APP).nro"
+	elf2nro $< "dist/switch/$(APP).nro" --icon=$(APP_ICON) --nacp=build/app.nacp $(addprefix --romfsdir=,$(wildcard app/romfs))
 
 plugin: build/plugin.nso dist
 	mkdir -p dist/kaihen/plugins
@@ -56,9 +57,6 @@ build/%.nso: build/%.elf
 
 APP_ICON    := $(firstword $(wildcard app/icon.jpg) $(LIBNX)/default_icon.jpg)
 
-build/app.nro: build/app.elf build/app.nacp $(APP_ICON) $(shell find app/romfs 2>/dev/null)
-	elf2nro $< $@ --icon=$(APP_ICON) --nacp=build/app.nacp $(addprefix --romfsdir=,$(wildcard app/romfs))
-
 build/app.nacp: Makefile
 	@mkdir -p $(@D)
 	nacptool --create "$(APP_TITLE)" "$(APP_AUTHOR)" "$(APP_VERSION)" $@
@@ -66,8 +64,8 @@ build/app.nacp: Makefile
 build/app.elf: $(call objects,app,backends/imgui_impl_drako3d.cpp backends/imgui_impl_ounce.cpp)
 	$(CXX) -specs=$(LIBNX)/switch.specs $(CXXFLAGS) -fPIE $(LDFLAGS) $^ -ldrako3d -lnx -o $@
 
-# the dockerfile has the versions of the toolchain and nx2-imgui
-build/app/%.o: %.cpp Makefile Dockerfile
+# the dockerfile has the versions of the toolchain and nx2-imgui. a header in app/ can replace one of nx2-imgui's
+build/app/%.o: %.cpp Makefile Dockerfile $(wildcard app/*.h)
 	@mkdir -p $(@D)
 	$(CXX) $(CPPFLAGS) -I$(NX2_IMGUI_DIR)/backends -I$(NX2_IMGUI_DIR)/examples/app/common -DIMGUI_DISABLE_DEFAULT_SHELL_FUNCTIONS $(CXXFLAGS) -fPIE -c $< -o $@
 
