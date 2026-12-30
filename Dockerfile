@@ -19,7 +19,6 @@ ARG DEVKITA64_VERSION=r30-1
 ARG GCC_VERSION=16.1.0-1
 ARG BINUTILS_VERSION=2.46.0-1
 ARG LIBOUNCE_VERSION=20261127-1
-ARG LIBKAIHEN_VERSION=20261201.1-1
 ARG OUNCE_FINGERPRINT=DFEAE7FA965D1E6C0D41D4D75DB9FDBFA4A4DE29
 
 # the base image has gcc 15, libounce is built with gcc 16
@@ -36,10 +35,15 @@ RUN packages=https://pkg.ouncebrew.org && \
     dkp-pacman-key --lsign-key ${OUNCE_FINGERPRINT} && \
     rm /tmp/ounce.gpg && \
     dkp-pacman -U --noconfirm \
-        ${packages}/libounce-${LIBOUNCE_VERSION}-any.pkg.tar.zst \
-        ${packages}/libkaihen-${LIBKAIHEN_VERSION}-any.pkg.tar.zst
+        ${packages}/libounce-${LIBOUNCE_VERSION}-any.pkg.tar.zst
 
 # the versions from here on aren't at the top, or a new one would build the toolchain above again
+# kaihen 1.0.0 has no package of libkaihen
+ARG KAIHEN_VERSION=1.0.0
+RUN git clone --depth 1 -b ${KAIHEN_VERSION} https://github.com/ouncebrew/kaihen /src/kaihen && \
+    make -C /src/kaihen/libkaihen install && \
+    rm -rf /src/kaihen
+
 ARG DRAKO3D_COMMIT=7ee3311e7ae37d00ce0a40429d74455b90400a3a
 COPY --from=drakotools /opt/ounce-tools /opt/ounce-tools
 RUN git clone https://github.com/ouncebrew/drako3d /src/drako3d && \
@@ -53,7 +57,7 @@ ARG IMGUI_VERSION=v1.93.1
 RUN git clone --depth 1 -b ${IMGUI_VERSION} https://github.com/ocornut/imgui /opt/imgui
 ENV IMGUI_DIR=/opt/imgui
 
-ARG NX2_IMGUI_VERSION=v0.11.0
+ARG NX2_IMGUI_VERSION=v0.12.0
 RUN git clone --depth 1 -b ${NX2_IMGUI_VERSION} https://github.com/capibawa/nx2-imgui /opt/nx2-imgui
 ENV NX2_IMGUI_DIR=/opt/nx2-imgui
 
